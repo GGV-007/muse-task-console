@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云电脑运行看板 · 演示（虚构数据）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #050b1d; color: #dbe7ff; font-family: system-ui, sans-serif;
+         display: flex; justify-content: center; }
+  .phone { width: min(430px, 100vw); min-height: 100vh; padding: 14px 14px 28px;
+           background: linear-gradient(180deg, #0a1736, #050b1d 40%); }
+  h1 { font-size: 20px; display: flex; justify-content: space-between; align-items: baseline; }
+  h1 small { font-size: 11px; color: #7fa3e0; font-weight: 400; }
+  h2 { font-size: 13px; color: #7fa3e0; margin: 16px 0 8px; letter-spacing: .08em; }
+  .gauges { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .card { background: #0e1e42; border: 1px solid #1d3468; border-radius: 12px; padding: 10px; }
+  .card .label { font-size: 11px; color: #7fa3e0; }
+  .card .value { font-size: 20px; font-weight: 700; margin: 2px 0; }
+  .card .sub { font-size: 10px; color: #93aede; line-height: 1.4; }
+  .bar { height: 5px; background: #1d3468; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #3ec6ff; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .metrics .value { font-size: 16px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .tag { font-size: 10px; color: #ffd166; border: 1px solid #8a6a1f;
+         border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+  .badge { font-size: 10px; color: #0a1736; background: #ffd166;
+           border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+  .proj { padding: 8px 10px; margin-bottom: 6px; }
+  .proj .name { font-size: 14px; font-weight: 600; display: flex; gap: 6px; align-items: center; }
+  .proj .status { font-size: 12px; color: #93aede; }
+  button { background: transparent; color: #ff8fa3; border: 1px solid #6e2b3a;
+           border-radius: 8px; font-size: 11px; padding: 2px 10px; cursor: pointer; }
+  .hog { margin-bottom: 8px; font-size: 12px; }
+  .hog .bar i { background: #ff8fa3; }
+  .note { font-size: 11px; color: #5f7db3; margin-top: 18px; text-align: center; }
+  svg { width: 100%; height: 64px; display: block; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <h1>云电脑运行看板 <small>当前运行模型（示例）</small></h1>
+
+  <div class="gauges">
+    <div class="card"><div class="label">周额度</div><div class="value">35%</div>
+      <div class="sub">已用 · 示例重置时间</div><div class="bar"><i style="width:35%"></i></div></div>
+    <div class="card"><div class="label">总额度</div><div class="value">5%</div>
+      <div class="sub">已用 · 示例余量</div><div class="bar"><i style="width:5%"></i></div></div>
+    <div class="card"><div class="label">视频额度</div><div class="value">6 条</div>
+      <div class="sub">每条消息最多 6 条，官方不公布剩余量</div></div>
+  </div>
+
+  <h2>云电脑指标</h2>
+  <div class="metrics">
+    <div class="card"><div class="label">CPU</div><div class="value">18%</div></div>
+    <div class="card"><div class="label">内存</div><div class="value">42%</div></div>
+    <div class="card"><div class="label">负载</div><div class="value">0.64</div></div>
+    <div class="card"><div class="label">硬盘</div><div class="value">37/150G</div></div>
+    <div class="card"><div class="label">线路</div><div class="value">健康</div></div>
+    <div class="card"><div class="label">后台任务</div><div class="value">8</div></div>
+  </div>
+
+  <h2>利用率曲线（每分钟采样）</h2>
+  <div class="card">
+    <svg viewBox="0 0 400 64" preserveAspectRatio="none">
+      <polyline points="0,44 100,28 200,38 300,18 400,34" fill="none" stroke="#3ec6ff" stroke-width="2"/>
+      <polyline points="0,38 100,34 200,36 300,30 400,33" fill="none" stroke="#ffd166" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <h2>占盘大户</h2>
+  <div class="card">
+    <div class="hog"><div class="row"><span>示例旧工程帧序列</span><span>14.9G</span></div>
+      <div class="bar"><i style="width:100%"></i></div></div>
+    <div class="hog"><div class="row"><span>示例媒体归档</span><span>6.8G</span></div>
+      <div class="bar"><i style="width:46%"></i></div></div>
+    <div class="hog"><div class="row"><span>示例文档</span><span>1.2G</span></div>
+      <div class="bar"><i style="width:8%"></i></div></div>
+  </div>
+
+  <h2>进行中项目</h2>
+  <div class="card proj">
+    <div class="row"><span class="name">示例项目 A <span class="tag">挂后台任务</span></span>
+      <span class="badge">等我拍板</span></div>
+    <div class="row"><span class="status">等所有者决定下一步</span><button>关闭</button></div>
+  </div>
+  <div class="card proj">
+    <div class="row"><span class="name">示例项目 B <span class="tag">挂后台任务</span></span></div>
+    <div class="row"><span class="status">按计划运行中</span><button>关闭</button></div>
+  </div>
+  <div class="card proj">
+    <div class="row"><span class="name">示例项目 C</span></div>
+    <div class="row"><span class="status">已暂停</span><button>关闭</button></div>
+  </div>
+
+  <h2>已完结项目</h2>
+  <div class="card proj">
+    <div class="row"><span class="name">示例项目 D</span></div>
+    <div class="row"><span class="status">已交付归档</span></div>
+  </div>
+
+  <h2>聊天总览</h2>
+  <div class="card proj"><div class="row"><span class="name">主聊天 <span class="badge">置顶</span></span></div>
+    <div class="status">一切从这里开始</div></div>
+  <div class="card proj"><div class="row"><span class="name">示例旁聊 1 <span class="badge">置顶</span></span></div>
+    <div class="status">一个话题一条线</div></div>
+  <div class="card proj"><div class="row"><span class="name">示例旁聊 2</span></div>
+    <div class="status">另一个话题</div></div>
+
+  <p class="note">静态演示 · 全部名称与数字均为虚构示例数据</p>
+</div>
+</body>
+</html>
